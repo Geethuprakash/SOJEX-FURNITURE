@@ -1,0 +1,124 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Pay for Order #{{ order.id }} - {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card border-0 shadow-lg rounded-4 p-5">
+                <div class="mb-4">
+                    <span class="display-3 text-warning"><i class="fas fa-wallet"></i></span>
+                </div>
+                <h2 class="fw-bold mb-3">Complete Your Payment</h2>
+                <p class="text-muted mb-4">You are paying <strong>₹{{ order.total_amount|floatformat:2 }}</strong> for Order <strong>#{{ order.id }}</strong>.</p>
+                
+                <div class="alert alert-info border-0 rounded-4 px-4 py-3 mb-5">
+                    <small><i class="fas fa-info-circle me-2"></i>Please do not refresh the page or click back button while the payment is in progress.</small>
+                </div>
+
+                <button id="rzp-button1" class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold shadow-sm">
+                    PAY NOW ₹{{ order.total_amount|floatformat:2 }}
+                </button>
+
+                {% if demo_mode %}
+                <div class="mt-5 p-4 bg-light border border-warning border-dashed rounded-4">
+                    <h5 class="fw-bold text-dark"><i class="fas fa-flask me-2"></i>Testing Mode</h5>
+                    <p class="small text-muted mb-3">Your Razorpay keys are not yet configured. Use the button below to simulate a successful payment for your project demo.</p>
+                    <button onclick="simulateSuccess()" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">
+                        <i class="fas fa-check-circle me-2"></i>Simulate Success
+                    </button>
+                    <div class="mt-2 text-danger x-small" style="font-size: 0.7rem;">
+                        Reason: {{ error_msg }}
+                    </div>
+                </div>
+
+                <script>
+                function simulateSuccess() {
+                    var form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '{% url "verify_payment" %}';
+                    
+                    var fields = {
+                        'razorpay_payment_id': 'pay_demo_' + Math.floor(Math.random() * 1000000),
+                        'razorpay_order_id': '{{ razorpay_order_id }}',
+                        'razorpay_signature': 'demo_signature_bypassed'
+                    };
+                    
+                    for (var name in fields) {
+                        var input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = name;
+                        input.value = fields[name];
+                        form.appendChild(input);
+                    }
+                    
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+                </script>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ razorpay_key_id }}",
+    "amount": "{{ amount }}", 
+    "currency": "INR",
+    "name": "{{ shop_name }}",
+    "description": "Furniture Purchase - Order #{{ order.id }}",
+    "image": "{% if site_settings.logo %}{{ site_settings.logo.url }}{% endif %}",
+    "order_id": "{{ razorpay_order_id }}",
+    "handler": function (response){
+        // Success callback
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{% url "verify_payment" %}';
+        
+        var fields = {
+            'razorpay_payment_id': response.razorpay_payment_id,
+            'razorpay_order_id': response.razorpay_order_id,
+            'razorpay_signature': response.razorpay_signature
+        };
+        
+        for (var name in fields) {
+            var input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = name;
+            input.value = fields[name];
+            form.appendChild(input);
+        }
+        
+        document.body.appendChild(form);
+        form.submit();
+    },
+    "prefill": {
+        "name": "{{ order.full_name }}",
+        "email": "{{ order.email }}",
+        "contact": "{{ order.phone }}"
+    },
+    "theme": {
+        "color": "#C19A6B"
+    }
+};
+var rzp1 = new Razorpay(options);
+rzp1.on('payment.failed', function (response){
+    alert("Payment Failed! " + response.error.description);
+});
+
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+
+// Auto open Razorpay on page load
+window.onload = function() {
+    document.getElementById('rzp-button1').click();
+};
+</script>
+{% endblock %}

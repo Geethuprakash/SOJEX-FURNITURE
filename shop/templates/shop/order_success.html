@@ -1,0 +1,59 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Order Successful - {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg rounded-4 p-5">
+                <div class="mb-4">
+                    <span class="display-1 text-success"><i class="fas fa-check-circle"></i></span>
+                </div>
+                <h1 class="fw-bold mb-3">Order Successful!</h1>
+                <p class="h5 text-muted mb-4">Thank you for your purchase, <strong>{{ order.full_name }}</strong>.</p>
+                
+                <div class="bg-light rounded-4 p-4 mb-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 border-end border-2">
+                            <small class="text-uppercase text-muted d-block mb-1">Order Number</small>
+                            <span class="fw-bold fs-5">#{{ order.id }}</span>
+                        </div>
+                        <div class="col-md-4 border-end border-2">
+                            <small class="text-uppercase text-muted d-block mb-1">Date</small>
+                            <span class="fw-bold fs-5">{{ order.created_at|date:"d M Y" }}</span>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-uppercase text-muted d-block mb-1">
+                                {% if order.payment_method == 'cod' %}Amount to Pay{% else %}Total Paid{% endif %}
+                            </small>
+                            <span class="fw-bold fs-5 text-warning">₹{{ order.total_amount|floatformat:2 }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-start mb-4">
+                    <h5 class="fw-bold mb-3">Order Details:</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <tbody>
+                                {% for item in order.items.all %}
+                                <tr>
+                                    <td>{{ item.product.name }} × {{ item.quantity }}</td>
+                                    <td class="text-end">₹{{ item.subtotal|floatformat:2 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'order_list' %}" class="btn btn-outline-dark px-4 rounded-pill">View My Orders</a>
+                    <a href="{% url 'product_list' %}" class="btn btn-warning px-4 rounded-pill fw-bold">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

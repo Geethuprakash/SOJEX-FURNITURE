@@ -1,0 +1,145 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Your Shopping Cart - {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header bg-dark py-5 mb-5 text-center text-white" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{% static 'images/cart-bg.jpg' %}') center/cover;">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold mb-0">Shopping Cart</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-0 mt-3">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-white-50 text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">Cart</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container mb-5">
+    {% if cart.items.exists %}
+    <div class="row g-4">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-basket me-2 text-warning"></i>Items ({{ cart.item_count }})</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4 py-3 border-0">Product</th>
+                                    <th class="py-3 border-0">Price</th>
+                                    <th class="py-3 border-0 text-center">Quantity</th>
+                                    <th class="py-3 border-0">Subtotal</th>
+                                    <th class="pe-4 py-3 border-0"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart.items.all %}
+                                <tr>
+                                    <td class="ps-4 py-4">
+                                        <div class="d-flex align-items-center">
+                                            <a href="{% url 'product_detail' item.product.slug %}">
+                                                {% if item.product.image %}
+                                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="rounded-3 shadow-sm" style="width: 70px; height: 70px; object-fit: cover;">
+                                                {% else %}
+                                                <div class="bg-light rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 70px; height: 70px;">
+                                                    <i class="fas fa-couch text-muted"></i>
+                                                </div>
+                                                {% endif %}
+                                            </a>
+                                            <div class="ms-3">
+                                                <h6 class="mb-1"><a href="{% url 'product_detail' item.product.slug %}" class="text-dark text-decoration-none fw-bold">{{ item.product.name }}</a></h6>
+                                                <small class="text-muted">{{ item.product.category.name }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>₹{{ item.product.price|floatformat:2 }}</td>
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <div class="input-group input-group-sm" style="width: 100px;">
+                                                <a href="{% url 'update_cart' item.id 'decrement' %}" class="btn btn-outline-secondary border-secondary-subtle">
+                                                    <i class="fas fa-minus small"></i>
+                                                </a>
+                                                <input type="text" class="form-control text-center bg-white border-secondary-subtle" value="{{ item.quantity }}" readonly>
+                                                <a href="{% url 'update_cart' item.id 'increment' %}" class="btn btn-outline-secondary border-secondary-subtle">
+                                                    <i class="fas fa-plus small"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-dark">₹{{ item.subtotal|floatformat:2 }}</td>
+                                    <td class="pe-4 text-end">
+                                        <a href="{% url 'update_cart' item.id 'remove' %}" class="btn btn-link text-danger p-0" title="Remove Item">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'product_list' %}" class="btn btn-outline-dark px-4 rounded-pill">
+                    <i class="fas fa-chevron-left me-2"></i>Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 100px;">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Order Summary</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Items Total</span>
+                        <span>₹{{ cart.total_price|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Shipping</span>
+                        <span class="text-success">Free</span>
+                    </div>
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="h5 fw-bold mb-0">Final Total</span>
+                        <span class="h5 fw-bold mb-0 text-warning">₹{{ cart.total_price|floatformat:2 }}</span>
+                    </div>
+                    
+                    <a href="{% url 'checkout' %}" class="btn btn-warning btn-lg w-100 py-3 rounded-pill fw-bold shadow-sm">
+                        Proceed to Checkout <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    
+                    <div class="mt-4 p-3 bg-light rounded-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-shield-alt text-success me-2"></i>
+                            <small class="fw-bold">Secure Checkout</small>
+                        </div>
+                        <small class="text-muted d-block">Integrated with Razorpay for safe and easy payments.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <span class="display-1 text-muted opacity-25"><i class="fas fa-shopping-cart"></i></span>
+        </div>
+        <h2 class="fw-bold">Your cart is empty</h2>
+        <p class="text-muted mb-4">Looks like you haven't added anything to your cart yet.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-warning btn-lg px-5 rounded-pill fw-bold">
+            Start Shopping
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

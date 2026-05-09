@@ -1,0 +1,48 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist | {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h2 class="text-white mb-0">My Wishlist</h2>
+        <p class="text-white-50">Items you've saved for later</p>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            {% for item in items %}
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-img-wrap">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="product-img">
+                        {% else %}
+                        <div class="product-img-placeholder"><i class="fas fa-couch"></i></div>
+                        {% endif %}
+                        <div class="product-overlay">
+                            <a href="{% url 'product_detail' item.product.slug %}" class="btn btn-warning btn-sm overlay-btn">View</a>
+                            <a href="{% url 'toggle_wishlist' item.product.id %}" class="btn btn-danger btn-sm overlay-btn mt-2">Remove</a>
+                        </div>
+                    </div>
+                    <div class="product-info text-center">
+                        <h6 class="product-name"><a href="{% url 'product_detail' item.product.slug %}">{{ item.product.name }}</a></h6>
+                        <span class="product-price">₹{{ item.product.price|floatformat:"0" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="far fa-heart fa-4x text-muted mb-3"></i>
+                <h3>Your wishlist is empty</h3>
+                <p>Browse our collection and add your favorite pieces to your wishlist!</p>
+                <a href="{% url 'product_list' %}" class="btn btn-warning mt-3">Start Shopping</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

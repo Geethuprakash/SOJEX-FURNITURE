@@ -1,0 +1,188 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Checkout - {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row g-5">
+        <!-- Shipping Details -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-warning py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-truck me-2"></i>Shipping Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" id="checkout-form">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Full Name</label>
+                                {{ form.full_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Address</label>
+                                {{ form.email }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number</label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Complete Address</label>
+                                {{ form.address }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">City</label>
+                                {{ form.city }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Pincode</label>
+                                {{ form.pincode }}
+                            </div>
+                        </div>
+                        <hr class="my-4">
+                        <div class="payment-method-selection mb-4">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-credit-card me-2 text-warning"></i>Payment Method</h6>
+                            <div class="row g-3">
+                                {% for radio in form.payment_method %}
+                                <div class="col-md-6">
+                                    <div class="card border rounded-4 p-3 payment-card h-100 {% if radio.data.value == radio.value %}border-warning bg-light{% endif %}" onclick="document.getElementById('{{ radio.id_for_label }}').click()">
+                                        <div class="form-check custom-radio">
+                                            {{ radio.tag }}
+                                            <label class="form-check-label fw-bold ms-2" for="{{ radio.id_for_label }}">
+                                                {% if radio.data.value == 'razorpay' %}
+                                                    <i class="fas fa-globe me-2"></i>Online Payment
+                                                    <div class="small text-muted fw-normal mt-1">UPI, Card, Net Banking</div>
+                                                {% else %}
+                                                    <i class="fas fa-wallet me-2"></i>Cash on Delivery (COD)
+                                                    <div class="small text-muted fw-normal mt-1">Pay when you receive</div>
+                                                {% endif %}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-lg w-100 py-3 rounded-pill fw-bold shadow-sm">
+                            <span id="submit-text">Continue to Payment</span> <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Order Summary</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="cart-items-preview mb-4">
+                        {% for item in cart.items.all %}
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{% if item.product.image %}{{ item.product.image.url }}{% endif %}" class="rounded-3" style="width: 50px; height: 50px; object-fit: cover;">
+                            <div class="ms-3 flex-grow-1">
+                                <h6 class="mb-0 small fw-bold">{{ item.product.name }}</h6>
+                                <small class="text-muted">Qty: {{ item.quantity }}</small>
+                            </div>
+                            <span class="fw-bold small">₹{{ item.subtotal|floatformat:2 }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>₹{{ cart.total_price|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Shipping</span>
+                        <span>FREE</span>
+                    </div>
+                    <div class="d-flex justify-content-between mt-3">
+                        <span class="h5 fw-bold">Total</span>
+                        <span class="h5 fw-bold text-warning">₹{{ cart.total_price|floatformat:2 }}</span>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-calendar-check text-warning fs-4 me-3"></i>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Estimated Delivery</h6>
+                                <p class="small text-muted mb-0" id="delivery-estimate">Expected in 3-7 business days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="small text-muted mb-0"><i class="fas fa-lock me-1"></i> Your payment is 100% secure.</p>
+                <div class="mt-2 opacity-50">
+                    <i class="fab fa-cc-visa fa-2x mx-1"></i>
+                    <i class="fab fa-cc-mastercard fa-2x mx-1"></i>
+                    <i class="fab fa-cc-amex fa-2x mx-1"></i>
+                    <i class="fab fa-google-pay fa-2x mx-1"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cityInput = document.querySelector('input[name="city"]');
+        const estimateText = document.getElementById('delivery-estimate');
+        
+        if (cityInput && estimateText) {
+            const updateEstimate = function() {
+                const city = cityInput.value.toLowerCase().trim();
+                const today = new Date();
+                let deliveryDate = new Date();
+                
+                if (city === 'kannur') {
+                    deliveryDate.setDate(today.getDate() + 3);
+                    estimateText.innerHTML = `Local Delivery: Expected by <strong>${deliveryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>`;
+                    estimateText.classList.add('text-success');
+                } else if (city !== '') {
+                    deliveryDate.setDate(today.getDate() + 7);
+                    estimateText.innerHTML = `Standard Delivery: Expected by <strong>${deliveryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>`;
+                    estimateText.classList.remove('text-success');
+                } else {
+                    estimateText.innerText = 'Expected in 3-7 business days';
+                    estimateText.classList.remove('text-success');
+                }
+            };
+
+            cityInput.addEventListener('input', updateEstimate);
+            updateEstimate(); // Initial check
+        }
+
+        const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+        const submitText = document.getElementById('submit-text');
+        
+        const updateSubmitButton = function() {
+            const selectedMethod = document.querySelector('input[name="payment_method"]:checked').value;
+            if (selectedMethod === 'cod') {
+                submitText.innerText = 'Place COD Order';
+            } else {
+                submitText.innerText = 'Continue to Payment';
+            }
+            
+            // Highlight selected card
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('border-warning', 'bg-light');
+                if (card.querySelector('input').checked) {
+                    card.classList.add('border-warning', 'bg-light');
+                }
+            });
+        };
+
+        paymentRadios.forEach(radio => radio.addEventListener('change', updateSubmitButton));
+        updateSubmitButton(); // Initial check
+    });
+</script>
+{% endblock %}

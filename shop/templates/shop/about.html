@@ -1,0 +1,112 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}About Us | {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<div class="about-hero">
+    <div class="about-hero-overlay"></div>
+    <div class="container">
+        <div class="about-hero-content text-center">
+            <span class="section-badge">Our Story</span>
+            <h1 class="about-hero-title">Crafting Dreams Into Reality</h1>
+            <p class="about-hero-subtitle">{{ site_settings.tagline }}</p>
+        </div>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Stats Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center">
+                    <div class="stat-card-icon"><i class="fas fa-couch"></i></div>
+                    <div class="stat-card-num">{{ stats.total_products }}+</div>
+                    <div class="stat-card-label">Products Available</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center">
+                    <div class="stat-card-icon"><i class="fas fa-tags"></i></div>
+                    <div class="stat-card-num">{{ stats.total_categories }}</div>
+                    <div class="stat-card-label">Categories</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center">
+                    <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-card-num">{{ stats.happy_customers }}</div>
+                    <div class="stat-card-label">Happy Customers</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card text-center">
+                    <div class="stat-card-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-card-num">{{ stats.years_experience }}</div>
+                    <div class="stat-card-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Content -->
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-lg-6">
+                <div class="about-img-collage">
+                    <div class="collage-card collage-1"><i class="fas fa-couch"></i><span>Premium Sofas</span></div>
+                    <div class="collage-card collage-2"><i class="fas fa-bed"></i><span>Luxury Beds</span></div>
+                    <div class="collage-card collage-3"><i class="fas fa-chair"></i><span>Dining Sets</span></div>
+                    <div class="collage-card collage-4"><i class="fas fa-door-open"></i><span>Wardrobes</span></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="section-badge">Who We Are</span>
+                <h2 class="section-title">A Legacy of Craftsmanship</h2>
+                <div class="text-muted mb-4">
+                    {{ site_settings.about_text|linebreaks }}
+                </div>
+                <p class="text-muted">
+                    Every piece we create reflects our commitment to quality — from sustainably sourced wood to premium fabrics. 
+                    Our team of skilled artisans combines traditional techniques with modern aesthetics to deliver furniture that lasts generations.
+                </p>
+                <div class="about-values">
+                    <div class="value-item">
+                        <i class="fas fa-check-circle text-warning"></i>
+                        <span>Premium quality materials</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-check-circle text-warning"></i>
+                        <span>Expert craftsmen with 15+ years experience</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-check-circle text-warning"></i>
+                        <span>Custom furniture for unique spaces</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-check-circle text-warning"></i>
+                        <span>Eco-friendly manufacturing practices</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-check-circle text-warning"></i>
+                        <span>5-year warranty on all products</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- CTA -->
+        <div class="about-cta text-center">
+            <h3>Ready to Furnish Your Dream Home?</h3>
+            <p class="text-muted">Explore our collection or visit our showroom for a personal experience.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-warning btn-lg me-3">
+                <i class="fas fa-couch me-2"></i>Shop Now
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-warning btn-lg">
+                <i class="fas fa-envelope me-2"></i>Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

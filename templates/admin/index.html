@@ -1,0 +1,135 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main">
+    <!-- ── Stats Row ── -->
+    <div class="row mb-4" id="stats-row">
+        <div class="col-md-3">
+            <div class="small-box bg-info">
+                <div class="inner">
+                    <h3>{{ total_products|default:"0" }}</h3>
+                    <p>Total Products</p>
+                </div>
+                <div class="icon"><i class="fas fa-couch"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="small-box bg-success">
+                <div class="inner">
+                    <h3>{{ total_orders|default:"0" }}</h3>
+                    <p>Total Orders</p>
+                </div>
+                <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="small-box bg-warning">
+                <div class="inner">
+                    <h3>{{ total_users|default:"0" }}</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="icon"><i class="fas fa-users"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="small-box bg-danger">
+                <div class="inner">
+                    <h3>{{ total_enquiries|default:"0" }}</h3>
+                    <p>Total Enquiries</p>
+                </div>
+                <div class="icon"><i class="fas fa-envelope"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jazzmin renders the Shop module table + Recent Actions below via block.super -->
+    {{ block.super }}
+</div>
+
+<style>
+    /* ── Force the app-list and recent-actions side by side ── */
+    #content-main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Wrap the jazzmin-rendered content (app list + recent actions) in a flex row */
+    #content-main > div:not(#stats-row),
+    #content-main > .module {
+        width: 100%;
+    }
+
+    /* The Jazzmin app list wrapper  */
+    #content-main .app-shop,
+    #content-main .app-list-wrapper {
+        flex: 1;
+    }
+
+    /* Target the default Django/Jazzmin two-div structure that wraps models + recent actions */
+    #content-main > .row:last-of-type {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    /* Use grid on the parent flex container that Jazzmin creates for content */
+    .dashboard-content-wrapper,
+    #content-right-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    /* Module card styling */
+    .module {
+        border-radius: 12px !important;
+        border: 1px solid var(--admin-border) !important;
+        overflow: hidden !important;
+        box-shadow: 0 2px 12px rgba(193,154,107,0.03) !important;
+        background: #fff !important;
+        margin-bottom: 0 !important;
+    }
+
+    .module caption, .module h2 {
+        background: var(--admin-primary-light) !important;
+        border-bottom: 1px solid var(--admin-border) !important;
+        color: var(--admin-dark) !important;
+        font-weight: 700 !important;
+        font-size: 0.92rem !important;
+        padding: 16px 20px !important;
+        display: block;
+        margin: 0 !important;
+    }
+
+    /* Make jazzmin's dashboard rows flex */
+    #content-main > div.row {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    /* Recent actions: remove float, give equal width */
+    #recent-actions-module {
+        float: none !important;
+        width: 100% !important;
+    }
+
+    /* Small-box local overrides */
+    .small-box { border-radius: 12px; position: relative; overflow: hidden; display: block; }
+    .small-box .inner { padding: 20px 24px; }
+    .small-box h3 { font-size: 1.6rem; margin: 0 0 4px; padding: 0; font-weight: 800; color: var(--admin-dark); }
+    .small-box p  { font-size: 0.8rem; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; color: var(--admin-text-muted); }
+    .small-box .icon {
+        position: absolute; top: 50%; right: 20px; transform: translateY(-50%);
+        width: 42px; height: 42px; border-radius: 10px; display: flex;
+        align-items: center; justify-content: center; font-size: 1.3rem;
+        background: var(--admin-primary-light); color: var(--admin-primary);
+    }
+    .bg-info, .bg-success, .bg-warning, .bg-danger {
+        background: #ffffff !important;
+        border-top: 4px solid var(--admin-primary) !important;
+    }
+</style>
+{% endblock %}
+

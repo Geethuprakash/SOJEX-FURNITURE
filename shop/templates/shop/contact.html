@@ -1,0 +1,149 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Get In Touch</h1>
+        <p class="page-subtitle">We'd love to hear from you. Send us a message or visit our showroom.</p>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="contact-info-card">
+                    <h4 class="mb-4"><i class="fas fa-map-marked-alt me-2 text-warning"></i>Find Us</h4>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong>Showroom Address</strong>
+                            <p>{{ site_settings.address|linebreaksbr }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <strong>Call Us</strong>
+                            <p>
+                                <a href="tel:{{ site_settings.contact_phone }}">{{ site_settings.contact_phone }}</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <strong>Email Us</strong>
+                            <p>
+                                <a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <strong>Business Hours</strong>
+                            <p>
+                                {{ site_settings.working_hours|linebreaksbr }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="fw-semibold mb-2">Follow Us:</p>
+                        <div class="social-links">
+                            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enquiry Form -->
+            <div class="col-lg-8">
+                <div class="enquiry-card">
+                    <div class="enquiry-card-header">
+                        <h3><i class="fas fa-paper-plane me-2"></i>Send Us a Message</h3>
+                        <p class="mb-0">Have a question or need help choosing furniture? We typically respond within 2 hours.</p>
+                    </div>
+                    <div class="enquiry-card-body">
+                        <form method="POST" action="">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-user me-1 text-warning"></i>Full Name *
+                                    </label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-phone me-1 text-warning"></i>Phone Number *
+                                    </label>
+                                    {{ form.phone }}
+                                    {% if form.phone.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.phone.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-envelope me-1 text-warning"></i>Email Address *
+                                    </label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-comment me-1 text-warning"></i>Your Message *
+                                    </label>
+                                    {{ form.message }}
+                                    {% if form.message.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.message.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-warning btn-lg w-100 submit-enquiry-btn">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-section mt-5">
+            <div class="map-placeholder">
+                {% if site_settings.google_maps_url %}
+                <iframe src="{{ site_settings.google_maps_url }}" width="100%" height="450" style="border:0; border-radius: 16px;" allowfullscreen="" loading="lazy"></iframe>
+                {% else %}
+                <i class="fas fa-map-marked-alt map-placeholder-icon"></i>
+                <h5>{{ site_settings.shop_name }} Showroom</h5>
+                <p>{{ site_settings.address }}</p>
+                <a href="https://maps.app.goo.gl/iyXBqKvxFhNzLucd8" target="_blank" class="btn btn-warning">
+                    <i class="fas fa-external-link-alt me-2"></i>Open in Google Maps
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

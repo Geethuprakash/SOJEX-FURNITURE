@@ -1,0 +1,251 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Order #{{ order.id }} Details - {{ site_settings.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <h2 class="fw-bold mb-0">Order Details <span class="text-muted small">#{{ order.id }}</span></h2>
+        <a href="{% url 'order_list' %}" class="btn btn-outline-dark rounded-pill px-4">
+            <i class="fas fa-chevron-left me-2"></i>Back to Orders
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Order Items -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Items Ordered</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Product</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th class="pe-4 text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items.all %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center py-2">
+                                            {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" class="rounded-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                            {% endif %}
+                                            <div class="ms-3">
+                                                <h6 class="mb-0 fw-bold">{{ item.product.name|default:"Unknown Product" }}</h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>₹{{ item.price|floatformat:2 }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td class="pe-4 text-end fw-bold">₹{{ item.subtotal|floatformat:2 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot class="bg-light">
+                                <tr>
+                                    <td colspan="3" class="ps-4 py-3 fw-bold">Total Amount paid</td>
+                                    <td class="pe-4 py-3 text-end fw-bold text-success h5">₹{{ order.total_amount|floatformat:2 }}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Shipping Address</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row font-monospace">
+                        <div class="col-md-6">
+                            <h6 class="text-uppercase text-muted small fw-bold mb-2">Recipient</h6>
+                            <p class="mb-4"><strong>{{ order.full_name }}</strong><br>
+                               <i class="fas fa-phone small me-2"></i>{{ order.phone }}<br>
+                               <i class="fas fa-envelope small me-2"></i>{{ order.email }}</p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <h6 class="text-uppercase text-muted small fw-bold mb-2">Shipping To</h6>
+                            <p class="mb-0">{{ order.address }}<br>
+                               {{ order.city }} - {{ order.pincode }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Info -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Status & Payment</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <small class="text-uppercase text-muted fw-bold d-block mb-2">Estimated Delivery</small>
+                        <p class="mb-0 fw-bold text-dark"><i class="fas fa-calendar-alt text-warning me-2"></i>{{ order.estimated_delivery|date:"d M, Y" }}</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <small class="text-uppercase text-muted fw-bold d-block mb-2">Current Status</small>
+                        <span class="badge rounded-pill p-2 px-3 fs-6 
+                            {% if order.status == 'paid' or order.status == 'success' %}bg-success
+                            {% elif order.status == 'pending' %}bg-warning text-dark
+                            {% elif order.status == 'delivered' %}bg-info
+                            {% else %}bg-secondary{% endif %}">
+                            <i class="fas fa-circle small me-2"></i>{{ order.get_status_display }}
+                        </span>
+                    </div>
+
+                    {% if order.status != 'cancelled' %}
+                    <div class="mb-4 mt-4 pt-3 border-top">
+                        <small class="text-uppercase text-muted fw-bold d-block mb-4">Track Order</small>
+                        <div class="tracking-timeline">
+                            <div class="tracking-step {% if order.status == 'paid' or order.status == 'success' or order.status == 'processing' or order.status == 'shipped' or order.status == 'delivered' %}active{% endif %}">
+                                <div class="tracking-icon"><i class="fas fa-check"></i></div>
+                                <div class="tracking-text small fw-bold mt-2">Confirmed</div>
+                            </div>
+                            <div class="tracking-step {% if order.status == 'processing' or order.status == 'shipped' or order.status == 'delivered' %}active{% endif %}">
+                                <div class="tracking-icon"><i class="fas fa-box-open"></i></div>
+                                <div class="tracking-text small fw-bold mt-2">Processing</div>
+                            </div>
+                            <div class="tracking-step {% if order.status == 'shipped' or order.status == 'delivered' %}active{% endif %}">
+                                <div class="tracking-icon"><i class="fas fa-truck"></i></div>
+                                <div class="tracking-text small fw-bold mt-2">Shipped</div>
+                            </div>
+                            <div class="tracking-step {% if order.status == 'delivered' %}active{% endif %}">
+                                <div class="tracking-icon"><i class="fas fa-house-user"></i></div>
+                                <div class="tracking-text small fw-bold mt-2">Delivered</div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-4">
+                        <small class="text-uppercase text-muted fw-bold d-block mb-2">Payment Details</small>
+                        {% if order.payment_method == 'razorpay' %}
+                            <p class="small mb-1"><span class="text-muted">ID:</span> {{ order.razorpay_payment_id|default:"N/A" }}</p>
+                            <p class="small mb-0 text-success fw-bold"><i class="fas fa-shield-alt me-1"></i> Paid via Razorpay</p>
+                        {% else %}
+                            <p class="small mb-0 text-primary fw-bold"><i class="fas fa-money-bill-wave me-1"></i> Cash on Delivery</p>
+                            <p class="small text-muted mb-0">Pay ₹{{ order.total_amount }} at delivery</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-4 pt-4 border-top">
+                        {% if order.status == 'pending' and order.payment_method == 'razorpay' %}
+                        <a href="{% url 'make_payment' order.id %}" class="btn btn-warning w-100 rounded-pill mb-2 fw-bold">
+                            <i class="fas fa-credit-card me-2"></i>Make Payment
+                        </a>
+                        {% endif %}
+                        <button class="btn btn-outline-dark w-100 rounded-pill mb-2" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>Print Invoice
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-warning border-0 rounded-4">
+                <div class="d-flex">
+                    <i class="fas fa-headset fs-4 me-3 mt-1"></i>
+                    <div>
+                        <h6 class="fw-bold mb-1">Need Help?</h6>
+                        <p class="small mb-0 text-dark-50">If you have any questions regarding your order, please contact our support team at <a href="mailto:{{ site_settings.contact_email }}" class="text-dark fw-bold">{{ site_settings.contact_email }}</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tracking-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+}
+
+.tracking-timeline::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    background-color: #e9ecef;
+    z-index: 1;
+}
+
+.tracking-step {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    flex: 1;
+}
+
+.tracking-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border: 3px solid #e9ecef;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: #adb5bd;
+    transition: all 0.3s ease;
+}
+
+.tracking-text {
+    color: #6c757d;
+    font-size: 0.75rem; /* Make text smaller to fit */
+    margin-top: 10px;    
+}
+
+.tracking-step.active .tracking-icon {
+    border-color: #ffc107;
+    background-color: #ffc107;
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.2);
+}
+
+.tracking-step.active .tracking-text {
+    color: #212529;
+}
+
+.tracking-step.active ~ .tracking-step .tracking-icon {
+    border-color: #e9ecef;
+    background-color: #fff;
+    color: #adb5bd;
+}
+
+.tracking-step:not(:first-child)::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background-color: #e9ecef;
+    z-index: -1;
+}
+
+.tracking-step.active:not(:first-child)::after {
+    background-color: #ffc107;
+}
+
+@media print {
+    .btn, .nav, footer, .navbar { display: none !important; }
+}
+</style>
+{% endblock %}

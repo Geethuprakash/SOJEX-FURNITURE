@@ -1,0 +1,292 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | SOJEX Furniture{% endblock %}
+{% block meta_description %}{{ product.description|truncatewords:25 }} - Buy {{ product.name }} at SOJEX Furniture.{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Products</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'category' product.category.slug %}">{{ product.category.name }}</a></li>
+                <li class="breadcrumb-item active">{{ product.name|truncatewords:4 }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Product Detail Row -->
+        <div class="row g-5">
+            <!-- Product Image -->
+            <div class="col-lg-6">
+                <div class="product-detail-img-wrap">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail-img" id="mainProductImg">
+                    {% else %}
+                    <div class="product-detail-placeholder">
+                        <i class="fas fa-couch"></i>
+                        <p>No image available</p>
+                    </div>
+                    {% endif %}
+                    <div class="img-badge-wrap">
+                        {% if product.is_featured %}
+                        <span class="product-badge-detail"><i class="fas fa-star me-1"></i>Featured</span>
+                        {% endif %}
+                        <span class="stock-badge-detail {% if product.in_stock %}in-stock{% else %}out-stock{% endif %}">
+                            <i class="fas fa-{% if product.in_stock %}check-circle{% else %}times-circle{% endif %} me-1"></i>
+                            {{ product.stock_status }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Product Gallery -->
+                {% if product.gallery.all %}
+                <div class="product-gallery mt-3">
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <img src="{{ product.image.url }}" class="gallery-thumb active" onclick="changeImage(this.src, this)" alt="Main Image">
+                        </div>
+                        {% for item in product.gallery.all %}
+                        <div class="col-3">
+                            <img src="{{ item.image.url }}" class="gallery-thumb" onclick="changeImage(this.src, this)" alt="{{ item.alt_text|default:product.name }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <script>
+                    function changeImage(src, element) {
+                        document.getElementById('mainProductImg').src = src;
+                        document.querySelectorAll('.gallery-thumb').forEach(thumb => thumb.classList.remove('active'));
+                        element.classList.add('active');
+                    }
+                </script>
+                {% endif %}
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-detail-info">
+                    <span class="product-detail-category">
+                        <a href="{% url 'category' product.category.slug %}">
+                            <i class="{{ product.category.icon }} me-1"></i>{{ product.category.name }}
+                        </a>
+                    </span>
+                    <h1 class="product-detail-title">{{ product.name }}</h1>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="text-warning me-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-muted">({{ reviews.count }} Reviews)</span>
+                    </div>
+
+                    <div class="product-detail-price-row">
+                        <span class="product-detail-price">₹{{ product.price|floatformat:"0" }}</span>
+                        <span class="price-label">Inclusive of all taxes</span>
+                    </div>
+
+                    <div class="product-detail-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-boxes me-2 text-warning"></i>
+                            <strong>Stock:</strong> <span class="ms-2">{{ product.stock_quantity }} units available</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar-alt me-2 text-warning"></i>
+                            <strong>Added:</strong> <span class="ms-2">{{ product.date_added|date:"d M Y" }}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tag me-2 text-warning"></i>
+                            <strong>Product ID:</strong> <span class="ms-2">#SOJEX{{ product.id|stringformat:"04d" }}</span>
+                        </div>
+                    </div>
+
+                    <div class="product-detail-desc">
+                        <h5><i class="fas fa-info-circle me-2 text-warning"></i>Description</h5>
+                        <p>{{ product.description }}</p>
+                    </div>
+
+                    <div class="product-detail-actions d-flex flex-wrap align-items-center gap-2">
+                        {% if product.in_stock %}
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-warning btn-lg flex-grow-1">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </a>
+                        {% endif %}
+                        <a href="#enquiry-form" class="btn btn-outline-dark btn-lg flex-grow-1">
+                            <i class="fas fa-envelope me-2"></i>Send Enquiry
+                        </a>
+                        <a href="{% url 'toggle_wishlist' product.id %}" class="btn btn-outline-danger btn-lg" title="Add to Wishlist">
+                            <i class="{% if product.id in wishlist_product_ids %}fas{% else %}far{% endif %} fa-heart"></i>
+                        </a>
+                    </div>
+
+                    <!-- Share Buttons -->
+                    <div class="share-section mt-3">
+                        <small class="text-muted"><i class="fas fa-share-alt me-2"></i>Share: </small>
+                        <a href="https://wa.me/?text=Check out {{ product.name }} at SOJEX Furniture!" target="_blank" class="share-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:?subject={{ product.name }}&body=Check out this product at SOJEX Furniture" class="share-btn email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div class="row mt-5" id="enquiry-form">
+            <div class="col-lg-8 mx-auto">
+                <div class="enquiry-card">
+                    <div class="enquiry-card-header">
+                        <h3><i class="fas fa-paper-plane me-2"></i>Send an Enquiry</h3>
+                        <p class="mb-0">Interested in <strong>{{ product.name }}</strong>? Fill in your details and we'll contact you within 24 hours.</p>
+                    </div>
+                    <div class="enquiry-card-body">
+                        <form method="POST" action="">
+                            {% csrf_token %}
+                            <input type="hidden" name="submit_enquiry" value="1">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-user me-1 text-warning"></i>Full Name *
+                                    </label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-phone me-1 text-warning"></i>Phone Number *
+                                    </label>
+                                    {{ form.phone }}
+                                    {% if form.phone.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.phone.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-envelope me-1 text-warning"></i>Email Address *
+                                    </label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-comment me-1 text-warning"></i>Message *
+                                    </label>
+                                    {{ form.message }}
+                                    {% if form.message.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.message.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-warning btn-lg w-100 submit-enquiry-btn">
+                                        <i class="fas fa-paper-plane me-2"></i>Submit Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Reviews Section -->
+        <div class="row mt-5">
+            <div class="col-lg-8">
+                <h3 class="mb-4"><i class="fas fa-star me-2 text-warning"></i>Customer Reviews</h3>
+                {% for review in reviews %}
+                <div class="card mb-3 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="fw-bold">{{ review.name }}</h6>
+                            <div class="text-warning">
+                                {% for i in "12345" %}
+                                <i class="{% if forloop.counter <= review.rating %}fas{% else %}far{% endif %} fa-star"></i>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <p class="mb-1 text-muted">{{ review.comment }}</p>
+                        <small class="text-xs text-secondary">{{ review.created_at|date:"d M Y" }}</small>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted">No reviews yet. Be the first to review this product!</p>
+                {% endfor %}
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Write a Review</h5>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="submit_review" value="1">
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                {{ review_form.name }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Rating</label>
+                                {{ review_form.rating }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Comment</label>
+                                {{ review_form.comment }}
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100">Post Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        {% if related_products %}
+        <div class="mt-5">
+            <div class="section-header">
+                <h3 class="section-title-sm">
+                    <i class="fas fa-thumbs-up me-2 text-warning"></i>You Might Also Like
+                </h3>
+            </div>
+            <div class="row g-4">
+                {% for rp in related_products %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            {% if rp.image %}
+                            <img src="{{ rp.image.url }}" alt="{{ rp.name }}" class="product-img" loading="lazy">
+                            {% else %}
+                            <div class="product-img-placeholder"><i class="fas fa-couch"></i></div>
+                            {% endif %}
+                            <div class="product-overlay">
+                                <a href="{% url 'product_detail' rp.slug %}" class="btn btn-warning btn-sm overlay-btn">View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h6 class="product-name"><a href="{% url 'product_detail' rp.slug %}">{{ rp.name }}</a></h6>
+                            <div class="product-footer">
+                                <span class="product-price">₹{{ rp.price|floatformat:"0" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

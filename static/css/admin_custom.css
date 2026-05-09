@@ -1,0 +1,624 @@
+/* ============================================================
+   SOJEX FURNITURE - Custom Admin Styles
+   White & Light Brown Premium Theme
+   ============================================================ */
+
+/* ─── CSS Variables ───────────────────────────────────────── */
+:root {
+    --admin-primary: #c19a6b;
+    --admin-primary-dark: #a07855;
+    --admin-primary-light: #f9f4ee;
+    --admin-dark: #4a3b32;
+    --admin-white: #ffffff;
+    --admin-border: #e8ddd0;
+    --admin-text: #3e3129;
+    --admin-text-muted: #8c7b70;
+    --admin-shadow: 0 2px 16px rgba(193, 154, 107, 0.12);
+}
+
+/* ─── Body & Layout ───────────────────────────────────────── */
+body {
+    background: #f8f5f1 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ─── Main Navbar ─────────────────────────────────────────── */
+.navbar-white,
+.main-header.navbar {
+    background: var(--admin-white) !important;
+    border-bottom: 2px solid var(--admin-border) !important;
+    box-shadow: var(--admin-shadow) !important;
+}
+
+.navbar-white .nav-link,
+.main-header .nav-link {
+    color: var(--admin-dark) !important;
+}
+
+.navbar-white .nav-link:hover {
+    color: var(--admin-primary) !important;
+}
+
+/* ─── Brand / Logo Text ───────────────────────────────────── */
+.brand-link,
+.navbar-brand {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-dark)) !important;
+    color: var(--admin-white) !important;
+    font-weight: 800 !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.brand-link .brand-text {
+    font-weight: 800 !important;
+    color: white !important;
+}
+
+/* ─── Hide emblem/icon, show text ────────────────────────── */
+.brand-link img,
+.navbar-brand img {
+    display: none !important;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────── */
+.main-sidebar,
+.sidebar {
+    background: var(--admin-white) !important;
+    border-right: 1px solid var(--admin-border) !important;
+    box-shadow: 2px 0 12px rgba(193, 154, 107, 0.08) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
+.sidebar-light-warning .nav-sidebar>.nav-item>.nav-link.active {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-dark)) !important;
+    color: white !important;
+    border-radius: 8px;
+    margin: 2px 8px;
+}
+
+.sidebar-light-warning .nav-sidebar>.nav-item>.nav-link {
+    color: var(--admin-text) !important;
+    border-radius: 8px;
+    margin: 1px 8px;
+}
+
+.sidebar-light-warning .nav-sidebar>.nav-item>.nav-link:hover {
+    background: var(--admin-primary-light) !important;
+    color: var(--admin-primary-dark) !important;
+}
+
+/* ─── Content Header ──────────────────────────────────────── */
+.content-header {
+    background: linear-gradient(135deg, var(--admin-primary-light), var(--admin-white)) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.content-header h1 {
+    color: var(--admin-dark) !important;
+    font-weight: 700 !important;
+}
+
+/* ─── Cards & Boxes ───────────────────────────────────────── */
+.card {
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--admin-shadow) !important;
+    background: var(--admin-white) !important;
+}
+
+.card-header {
+    background: var(--admin-primary-light) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+    color: var(--admin-dark) !important;
+    font-weight: 700 !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────── */
+.btn-primary {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-dark)) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--admin-primary-dark), #8b5a2b) !important;
+    color: white !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(193, 154, 107, 0.4) !important;
+}
+
+/* ─── Tables ──────────────────────────────────────────────── */
+.table thead th {
+    background: var(--admin-primary-light) !important;
+    color: var(--admin-dark) !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid var(--admin-primary) !important;
+}
+
+.table tbody tr:hover {
+    background: var(--admin-primary-light) !important;
+}
+
+/* ─── Login Page ──────────────────────────────────────────── */
+.login-page,
+body.login-page {
+    background: linear-gradient(135deg, var(--admin-primary-light) 0%, #fffef9 100%) !important;
+    position: relative;
+}
+
+/* WELCOME text in top-right corner */
+body.login-page::after {
+    content: 'WELCOME';
+    position: fixed;
+    top: 28px;
+    right: 36px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--admin-primary-dark);
+    opacity: 0.75;
+    text-transform: uppercase;
+}
+
+.login-card-body,
+.card-body.login-card-body {
+    background: var(--admin-white) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 40px rgba(193, 154, 107, 0.18) !important;
+    border: 1px solid var(--admin-border) !important;
+    padding: 40px 48px !important;
+}
+
+/* ─── Hide the welcome sentence inside the login box ─────── */
+.login-box-msg,
+.card-body .login-box-msg,
+p.login-box-msg {
+    display: none !important;
+}
+
+/* ─── Style SOJEX FURNITURE title above the box ─────────── */
+.login-logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-logo a {
+    font-size: 2.2rem !important;
+    font-weight: 900 !important;
+    color: var(--admin-primary-dark) !important;
+    text-decoration: none !important;
+    display: block !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ─── Remove the "A" avatar emblem on login page ──────────── */
+/* The avatar circle that Jazzmin auto-generates */
+.login-page .login-logo>a>b,
+.login-logo>a::before,
+[class*="logo-circle"],
+.login-logo img,
+.login-logo .rounded-circle,
+.login-logo span[style],
+.login-logo>a>span:first-child {
+    display: none !important;
+}
+
+/* Override the logo area to just show text beautifully */
+.login-logo a {
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    color: var(--admin-primary-dark) !important;
+    letter-spacing: 1px;
+    display: block !important;
+    text-align: center;
+}
+
+/* ─── Widen the login column ──────────────────────────────── */
+.login-page .login-box,
+.login-box {
+    width: 480px !important;
+    max-width: 95vw;
+}
+
+/* Hide the big circular avatar completely */
+.login-logo>a>b,
+.login-box-msg+.login-logo img.img-circle,
+div.login-logo img {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* ─── Form Inputs ─────────────────────────────────────────── */
+.form-control:focus {
+    border-color: var(--admin-primary) !important;
+    box-shadow: 0 0 0 3px rgba(193, 154, 107, 0.2) !important;
+}
+
+/* ─── Dashboard Info Boxes ────────────────────────────────── */
+.info-box {
+    border-radius: 12px !important;
+    box-shadow: var(--admin-shadow) !important;
+}
+
+.info-box-icon {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-dark)) !important;
+    border-radius: 12px 0 0 12px !important;
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+.main-footer {
+    background: var(--admin-white) !important;
+    border-top: 1px solid var(--admin-border) !important;
+    color: var(--admin-text-muted) !important;
+}
+
+/* ─── Dashboard Stats & Small Boxes (Sleek SaaS Style - Uniform Light Brown) ─── */
+.small-box {
+    background: #ffffff !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(193, 154, 107, 0.04) !important;
+    overflow: hidden !important;
+    transition: all 0.25s ease !important;
+    position: relative;
+    margin-bottom: 24px !important;
+    border-top: 4px solid var(--admin-primary) !important;
+    /* light brown border top */
+    height: 140px !important;
+    /* Force equal height */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.small-box .inner {
+    padding: 20px 24px !important;
+    background: transparent !important;
+    z-index: 2;
+    position: relative;
+}
+
+.small-box h3 {
+    font-size: 1.65rem !important;
+    /* Slightly smaller to fit product names */
+    font-weight: 800 !important;
+    margin-bottom: 4px !important;
+    color: var(--admin-dark) !important;
+    text-shadow: none !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    /* Limit to 2 lines for wrapping */
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+}
+
+
+.small-box p {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: var(--admin-text-muted) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.75px !important;
+}
+
+/* Force override all bootstrap color classes to be uniform */
+.bg-info,
+.bg-success,
+.bg-warning,
+.bg-danger {
+    background: #ffffff !important;
+}
+
+/* Icon overrides using light brown theme */
+.small-box .icon {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    font-size: 1.6rem !important;
+    transition: all 0.22s ease !important;
+    background: var(--admin-primary-light) !important;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--admin-primary) !important;
+    opacity: 1 !important;
+}
+
+.small-box:hover .icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--admin-primary) !important;
+    color: #ffffff !important;
+}
+
+/* ─── Dashboard Card/Panel grids (Standard SaaS format) ────── */
+.card {
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 12px rgba(193, 154, 107, 0.03) !important;
+    background: #ffffff !important;
+    margin-bottom: 24px !important;
+}
+
+.card-header {
+    background: var(--admin-primary-light) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+    color: var(--admin-dark) !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    padding: 16px 20px !important;
+}
+
+.table th {
+    background: var(--admin-primary-light) !important;
+    color: var(--admin-dark) !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.table td {
+    padding: 14px 20px !important;
+    border-top: 1px solid var(--admin-border) !important;
+    color: var(--admin-text) !important;
+    font-size: 0.9rem !important;
+}
+
+.table-hover tbody tr:hover {
+    background: var(--admin-primary-light) !important;
+    opacity: 0.85;
+}
+
+/* Sidebar item spacing standard */
+.sidebar .nav-link {
+    font-size: 0.92rem !important;
+    padding: 10px 14px !important;
+}
+
+/* Button smooth rounding */
+.btn {
+    border-radius: 6px !important;
+    font-size: 0.88rem !important;
+    padding: 6px 14px !important;
+}
+
+/* ─── Side-by-Side: Shop table + Recent Actions ──────────── */
+
+/* Jazzmin wraps the app list + recent actions in #content-main as siblings.
+   We use a grid wrapper approach scoped to only the dashboard page. */
+.dashboard #content-main>div:not(#stats-row),
+.dashboard #content-main>.module,
+.dashboard #content-main>.app-shop {
+    flex: unset;
+}
+
+/* Target the two panels Jazzmin renders on the dashboard index */
+.dashboard #content-main {
+    display: flex;
+    flex-direction: column;
+}
+
+/* The two siblings rendered by {{ block.super }} on the index page:
+   Django admin index renders two columns: app_list + recent_actions.
+   We target them with a wrapper-less grid approach via :nth-child */
+.dashboard #content-main>div[class=""]+div,
+.dashboard #content-main>.app-shop~#recent-actions-module {
+    margin-top: 0 !important;
+}
+
+/* The index page wraps everything in a row div — target it */
+.dashboard #content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Force side-by-side on Jazzmin index: the main content area
+   has a .row that contains the two main panels */
+#content-main .row+.row,
+#content-main>.row:not(#stats-row) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+    align-items: flex-start !important;
+}
+
+/* Ensure the recent actions box sits at 100% of its column */
+#recent-actions-module,
+.recent-actions-module {
+    float: none !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+}
+
+/* Clean up margins on modules so they look uniform in the grid */
+#content-main .module {
+    margin-bottom: 0 !important;
+}
+
+/* ─── Professional Shop App Table ────────────────────────── */
+
+/* Outer card */
+#content-main .app-shop,
+#content-main .module.app-shop {
+    border-radius: 14px !important;
+    border: 1px solid var(--admin-border) !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 18px rgba(193, 154, 107, 0.07) !important;
+    background: #ffffff !important;
+}
+
+/* Table header ("Shop" caption/h2) */
+#content-main .app-shop caption,
+#content-main .app-shop>h2,
+#content-main .app-shop .app-heading {
+    background: linear-gradient(135deg, var(--admin-primary-light), #fff9f3) !important;
+    border-bottom: 2px solid var(--admin-primary) !important;
+    color: var(--admin-dark) !important;
+    font-size: 0.82rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    padding: 16px 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#content-main .app-shop caption::before {
+    content: '\f54e';
+    /* FA store icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--admin-primary);
+    font-size: 1rem;
+}
+
+/* Each model row */
+#content-main .app-shop table tr,
+#content-main .app-shop .model-row {
+    border-bottom: 1px solid #f5f0ea !important;
+    transition: background 0.15s ease !important;
+}
+
+#content-main .app-shop table tr:last-child {
+    border-bottom: none !important;
+}
+
+#content-main .app-shop table tr:hover {
+    background: var(--admin-primary-light) !important;
+}
+
+/* Model name cell */
+#content-main .app-shop table td:first-child,
+#content-main .app-shop th.section {
+    padding: 14px 24px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    color: var(--admin-dark) !important;
+}
+
+/* Model name link colour */
+#content-main .app-shop table td:first-child a {
+    color: var(--admin-primary-dark) !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    transition: color 0.15s;
+}
+
+#content-main .app-shop table td:first-child a:hover {
+    color: var(--admin-dark) !important;
+}
+
+/* Actions cell */
+#content-main .app-shop table td.nocollapse,
+#content-main .app-shop table td:last-child {
+    padding: 10px 20px 10px 0 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+}
+
+/* Add button → outlined brown */
+#content-main .app-shop .addlink,
+#content-main .app-shop a[href$="/add/"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px 14px !important;
+    border-radius: 6px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    color: var(--admin-primary-dark) !important;
+    border: 1.5px solid var(--admin-primary) !important;
+    text-decoration: none !important;
+    transition: all 0.18s ease !important;
+    margin-right: 6px !important;
+}
+
+#content-main .app-shop .addlink::before,
+#content-main .app-shop a[href$="/add/"]::before {
+    content: '+';
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+#content-main .app-shop .addlink:hover,
+#content-main .app-shop a[href$="/add/"]:hover {
+    background: var(--admin-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--admin-primary) !important;
+}
+
+/* Change button → solid brown */
+#content-main .app-shop .changelink,
+#content-main .app-shop a:not([href$="/add/"]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px 14px !important;
+    border-radius: 6px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    background: var(--admin-primary) !important;
+    color: #ffffff !important;
+    border: 1.5px solid var(--admin-primary) !important;
+    text-decoration: none !important;
+    transition: all 0.18s ease !important;
+}
+
+#content-main .app-shop .changelink:hover,
+#content-main .app-shop a:not([href$="/add/"]):hover {
+    background: var(--admin-primary-dark) !important;
+    border-color: var(--admin-primary-dark) !important;
+}
+
+/* ─── Add ↔ Change Button Gap Fix ────────────────────────── */
+
+/* Jazzmin wraps both buttons in a <td> — use flex + gap */
+#content-main .app-shop td.nocollapse,
+#content-main .app-shop td:last-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    /* clear visible gap between Add and Change */
+    padding: 12px 20px 12px 0 !important;
+}
+
+/* Also target the default Jazzmin app-list button cells */
+.model-list td:last-child,
+.app-list td.action-col {
+    display: flex !important;
+    gap: 8px !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+
+/* Universal fallback: any two consecutive links in an action cell */
+td .addlink+.changelink,
+td a.addlink+a.changelink,
+td a+a {
+    margin-left: 8px !important;
+}
+
+/* Jazzmin-specific: the btn-group wrapper */
+.btn-group .btn+.btn,
+.btn-group>a+a {
+    margin-left: 6px !important;
+    border-radius: 6px !important;
+    /* Jazzmin collapses btn-group radius */
+}

@@ -1,0 +1,305 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}SOJEX Furniture - Premium Home Furnishings{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+{% static 'images/wood_bg.png' as wood_bg_url %}
+<section class="hero-section" style="background: url({{ wood_bg_url }}) center/cover no-repeat;">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="hero-badge">
+                    <i class="fas fa-star me-1"></i> Premium Furniture Collection 2024
+                </span>
+                <h1 class="hero-title">
+                    Elevate Your<br>
+                    <span class="hero-highlight">Living Space</span><br>
+                    With Style
+                </h1>
+                <p class="hero-subtitle">
+                    Discover our handcrafted collection of premium furniture. From timeless sofas to modern beds — 
+                    every piece is designed to transform your home into a sanctuary.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'product_list' %}" class="btn btn-warning btn-lg hero-btn-primary">
+                        <i class="fas fa-couch me-2"></i>Shop Collection
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">250+</span>
+                        <span class="stat-label">Customers</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Years Exp.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+        <a href="#categories">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ===== FEATURES BAR ===== -->
+<section class="features-bar">
+    <div class="container">
+        <div class="row g-0">
+            <div class="col-md-3 col-6 feature-item">
+                <i class="fas fa-truck feature-icon"></i>
+                <div>
+                    <strong>Free Delivery</strong>
+                    <span>On orders above ₹10,000</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 feature-item">
+                <i class="fas fa-shield-alt feature-icon"></i>
+                <div>
+                    <strong>5-Year Warranty</strong>
+                    <span>Quality guaranteed</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 feature-item">
+                <i class="fas fa-undo feature-icon"></i>
+                <div>
+                    <strong>Easy Returns</strong>
+                    <span>30-day return policy</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 feature-item">
+                <i class="fas fa-headset feature-icon"></i>
+                <div>
+                    <strong>24/7 Support</strong>
+                    <span>We're here for you</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORIES SECTION ===== -->
+<section class="section-padding" id="categories">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Browse By</span>
+            <h2 class="section-title">Our Collections</h2>
+            <p class="section-subtitle">Explore our wide range of premium furniture categories crafted for every room</p>
+        </div>
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{% url 'category' category.slug %}" class="category-card-link">
+                    <div class="category-card {% if category.image %}has-img{% endif %}" {% if category.image %}style="background-image: url('{{ category.image.url }}');"{% endif %}>
+                        {% if category.image %}
+                        <div class="category-overlay"></div>
+                        {% endif %}
+                        <div class="category-icon-wrap">
+                            <i class="{{ category.icon }}"></i>
+                        </div>
+                        <h6 class="category-name">{{ category.name }}</h6>
+                        <span class="category-count">{{ category.product_count }} items</span>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Categories coming soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+{% if featured_products %}
+<section class="section-padding bg-light-custom">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Handpicked</span>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Explore our most loved pieces — each one crafted for lasting beauty and comfort</p>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="product-card">
+                    {% if product.is_featured %}
+                    <span class="product-badge">Featured</span>
+                    {% endif %}
+                    <div class="product-img-wrap">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img" loading="lazy">
+                        {% else %}
+                        <div class="product-img-placeholder">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        {% endif %}
+                        <div class="product-overlay">
+                            <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn-overlay" title="Add to Wishlist">
+                                <i class="{% if product.id in wishlist_product_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+                            </a>
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-warning btn-sm overlay-btn">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category-tag">{{ product.category.name }}</span>
+                        <h6 class="product-name">
+                            <a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a>
+                        </h6>
+                        <div class="product-footer">
+                            <span class="product-price">₹{{ product.price|floatformat:"0" }}</span>
+                            <span class="stock-tag {% if product.in_stock %}in-stock{% else %}out-stock{% endif %}">
+                                {{ product.stock_status }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'product_list' %}" class="btn btn-warning btn-lg px-5">
+                View All Products <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-section section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="why-content">
+                    <span class="section-badge">Why Us</span>
+                    <h2 class="section-title">Crafted For Your<br>Perfect Home</h2>
+                    <p class="section-subtitle">At SOJEX, every piece of furniture is designed with passion and built to last. We combine traditional craftsmanship with modern aesthetics.</p>
+                    <div class="why-list">
+                        <div class="why-item">
+                            <div class="why-icon"><i class="fas fa-leaf"></i></div>
+                            <div>
+                                <strong>Sustainable Materials</strong>
+                                <p>Eco-friendly wood and fabrics sourced responsibly</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div>
+                                <strong>Custom Designs</strong>
+                                <p>Personalized furniture made to your specifications</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon"><i class="fas fa-medal"></i></div>
+                            <div>
+                                <strong>Award-Winning Quality</strong>
+                                <p>Recognized by industry experts for craftsmanship</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'contact' %}" class="btn btn-warning mt-3">
+                        Get a Free Consultation <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="why-image-grid">
+                    <div class="why-img-card card-1">
+                        <i class="fas fa-couch"></i>
+                        <span>Living Room</span>
+                    </div>
+                    <div class="why-img-card card-2">
+                        <i class="fas fa-bed"></i>
+                        <span>Bedroom</span>
+                    </div>
+                    <div class="why-img-card card-3">
+                        <i class="fas fa-chair"></i>
+                        <span>Dining</span>
+                    </div>
+                    <div class="why-img-card card-4">
+                        <i class="fas fa-door-open"></i>
+                        <span>Storage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LATEST PRODUCTS ===== -->
+{% if latest_products %}
+<section class="section-padding bg-light-custom">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Just Arrived</span>
+            <h2 class="section-title">New Arrivals</h2>
+            <p class="section-subtitle">The freshest additions to our showroom — be the first to own them</p>
+        </div>
+        <div class="row g-4">
+            {% for product in latest_products %}
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="product-card mini-card">
+                    <div class="product-img-wrap">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img" loading="lazy">
+                        {% else %}
+                        <div class="product-img-placeholder">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <h6 class="product-name small">
+                            <a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a>
+                        </h6>
+                        <span class="product-price small">₹{{ product.price|floatformat:"0" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-inner">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="cta-title">Ready to Transform Your Home?</h2>
+                    <p class="cta-subtitle">Visit our showroom or send us an enquiry. Our design experts are here to help.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'contact' %}" class="btn btn-warning btn-lg cta-btn me-3">
+                        <i class="fas fa-envelope me-2"></i>Enquire Now
+                    </a>
+                    <a href="tel:+919876543210" class="btn btn-outline-light btn-lg cta-btn">
+                        <i class="fas fa-phone me-2"></i>Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
